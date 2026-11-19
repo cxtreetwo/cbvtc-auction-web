@@ -1,2 +1,24 @@
-# cbvtc-auction-web
-Browser-only sealed-bid auction interface demo.
+# CBVTC Auction Web
+
+纯前端密封拍卖界面演示，使用 HTML、CSS 和原生 JavaScript。
+
+可体验创建拍卖、提交模拟报价、推进阶段、开标、结算、切换账户和导出公开记录。
+
+## 运行
+
+使用静态服务器打开本目录，例如 `python3 -m http.server 8000`，或部署到 GitHub Pages。
+
+## 演示范围
+
+- 所有账户、余额和投标数据均为模拟数据，存储在当前浏览器的 localStorage 中。
+- 报价的“密封”仅表示界面隐藏，源码和浏览器存储中的模拟报价仍然可读。
+- 本仓库只包含网页界面与交互状态模拟，不包含论文、密码协议、后端服务、密钥、证明或实验代码。
+- 本项目不执行真实资金交易，也不提供真实报价的保密性。
+
+## 发布
+
+GitHub Pages 从 `main` 分支根目录发布。
+
+## 许可
+
+仅本仓库前端代码使用 MIT License。未包含的论文与其他代码不在此许可范围内。
