@@ -1,24 +1,38 @@
 # CBVTC Auction Web
 
-纯前端密封拍卖界面演示，使用 HTML、CSS 和原生 JavaScript。
+An English-language, browser-local sealed-bid auction frontend built with HTML, CSS, and vanilla JavaScript.
 
-可体验创建拍卖、提交模拟报价、推进阶段、开标、结算、切换账户和导出公开记录。
+## Interface
 
-## 运行
+- Forty sample auction lots, with search, categories, sorting, and pagination.
+- A fixed sample user switches between a blue Bidder workspace and a green Auctioneer workspace.
+- Bidders browse eligible lots, submit one simulated bid per auction, track their status, open bids voluntarily, and download a personal JSON receipt.
+- Auctioneers create and edit drafts, publish their own lots, monitor opening, recover unopened sample records after the opening deadline, and settle once all submissions are open.
+- Owners cannot bid on their own auctions. Sealed prices stay hidden in other participants' and auctioneers' interface views, including activity records.
+- Details show deadlines, stage progress, next actions, opening provenance, final rankings, and a local result consistency check.
+- Records and list preferences are stored in the current browser. CSV exports contain the current user's workspace records.
 
-使用静态服务器打开本目录，例如 `python3 -m http.server 8000`，或部署到 GitHub Pages。
+## Run locally
 
-## 演示范围
+Serve this directory with a static web server, for example:
 
-- 所有账户、余额和投标数据均为模拟数据，存储在当前浏览器的 localStorage 中。
-- 报价的“密封”仅表示界面隐藏，源码和浏览器存储中的模拟报价仍然可读。
-- 本仓库只包含网页界面与交互状态模拟，不包含论文、密码协议、后端服务、密钥、证明或实验代码。
-- 本项目不执行真实资金交易，也不提供真实报价的保密性。
+```sh
+python3 -m http.server 8000
+```
 
-## 发布
+Then open http://localhost:8000 in your browser. No build step or backend is required.
 
-GitHub Pages 从 `main` 分支根目录发布。
+## GitHub Pages
 
-## 许可
+This repository publishes from the root of the `main` branch. All frontend assets use relative paths.
 
-仅本仓库前端代码使用 MIT License。未包含的论文与其他代码不在此许可范围内。
+## Scope
+
+All identities, bids, and balances are simulated. Price hiding is an interface behavior; sample prices remain readable in source and browser storage. Role switching is not authentication. Local deadline checks are not a cryptographic time lock, and recovery does not execute a cryptographic protocol. Downloaded receipts are unsigned local records. Protocol verification is explicitly marked as not connected. No real payment is processed.
+
+This repository contains frontend assets only. It does not contain research papers, protocol implementations, backend services, private keys, proofs, or experimental code.
+
+## License
+
+The frontend code in this repository is covered by the existing MIT License. Material not included in this repository is outside that license's scope.
+
